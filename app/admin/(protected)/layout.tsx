@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Package, Home, Layers, Tag, Inbox } from 'lucide-react'
+import { Package, Home, Layers, Tag, Inbox, BookOpen, ShoppingBag, CreditCard } from 'lucide-react'
 import SignOutButton from '../_components/SignOutButton'
 
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
@@ -85,6 +85,31 @@ export default async function ProtectedLayout({ children }: { children: React.Re
           >
             <Inbox className="w-4 h-4 text-slate-400 group-hover:text-yellow-500 transition-colors" />
             Leads
+          </Link>
+
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] px-3 mb-2 mt-4">
+            Book Shop
+          </p>
+          <Link
+            href="/admin/books"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-yellow-50 hover:text-yellow-700 transition-colors group"
+          >
+            <BookOpen className="w-4 h-4 text-slate-400 group-hover:text-yellow-500 transition-colors" />
+            Books
+          </Link>
+          <Link
+            href="/admin/book-orders"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-yellow-50 hover:text-yellow-700 transition-colors group"
+          >
+            <ShoppingBag className="w-4 h-4 text-slate-400 group-hover:text-yellow-500 transition-colors" />
+            Book Orders
+          </Link>
+          <Link
+            href="/admin/payment-methods"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-yellow-50 hover:text-yellow-700 transition-colors group"
+          >
+            <CreditCard className="w-4 h-4 text-slate-400 group-hover:text-yellow-500 transition-colors" />
+            Payment Methods
           </Link>
         </nav>
 
