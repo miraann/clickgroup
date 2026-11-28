@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Save, Loader2, Home, Globe, BarChart2, Phone, Share2, Type, Upload, X, Zap } from 'lucide-react'
 import { defaultSettings, type SiteSettings } from '@/lib/siteSettings'
@@ -146,6 +147,7 @@ export default function AdminHomePage() {
   const [saving, setSaving] = useState(false)
   const [toast, setToast] = useState<Toast | null>(null)
 
+  const router = useRouter()
   const supabase = createClient()
 
   useEffect(() => {
@@ -176,7 +178,10 @@ export default function AdminHomePage() {
     const { error } = await supabase.from('site_settings').upsert({ ...form, id: 1 })
     setSaving(false)
     if (error) showToast({ type: 'error', msg: error.message })
-    else showToast({ type: 'success', msg: 'Settings saved successfully!' })
+    else {
+      showToast({ type: 'success', msg: 'Settings saved successfully!' })
+      router.refresh() // re-render server parts: favicon + sidebar logo
+    }
   }
 
   if (loading) {

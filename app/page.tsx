@@ -8,21 +8,11 @@ import RealtimeRefresher from '@/components/RealtimeRefresher'
 import BooksSection from '@/components/BooksSection'
 import type { PublicBook, PaymentMethod } from '@/lib/books'
 import { createClient } from '@/lib/supabase/server'
-import { defaultSettings, type SiteSettings } from '@/lib/siteSettings'
+import { getSiteSettings } from '@/lib/getSiteSettings'
 import type { Slide } from '@/components/HeroSlider'
 
 type BizType      = { label_en: string; label_ku: string }
 type SystemOption = { label_en: string; label_ku: string }
-
-async function getSiteSettings(): Promise<SiteSettings> {
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase.from('site_settings').select('*').eq('id', 1).single()
-    return (data as SiteSettings) ?? defaultSettings
-  } catch {
-    return defaultSettings
-  }
-}
 
 async function getSlides(): Promise<Slide[]> {
   try {
