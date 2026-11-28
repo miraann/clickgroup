@@ -8,11 +8,13 @@ import { defaultSettings, type SiteSettings } from '@/lib/siteSettings'
 const NAV_LINKS = [
   { label: 'Home', labelKu: 'سەرەکی', href: 'home' },
   { label: 'Systems', labelKu: 'سیستەمەکان', href: 'systems' },
+  { label: 'Books', labelKu: 'کتێبەکان', href: 'books' },
   { label: 'Contact', labelKu: 'پەیوەندی', href: 'contact' },
 ]
 
-export default function Navbar({ settings = defaultSettings }: { settings?: SiteSettings }) {
+export default function Navbar({ settings = defaultSettings, showBooks = false }: { settings?: SiteSettings; showBooks?: boolean }) {
   const s = settings
+  const links = NAV_LINKS.filter(l => showBooks || l.href !== 'books')
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeLink, setActiveLink] = useState('home')
@@ -82,7 +84,7 @@ export default function Navbar({ settings = defaultSettings }: { settings?: Site
 
           {/* ── Desktop Links ── */}
           <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
+            {links.map((link) => {
               const isActive = activeLink === link.href
               return (
                 <button
@@ -149,7 +151,7 @@ export default function Navbar({ settings = defaultSettings }: { settings?: Site
             style={{ background: 'rgba(255,255,255,0.97)' }}
           >
             <div className="px-4 py-4 space-y-1">
-              {NAV_LINKS.map((link, i) => (
+              {links.map((link, i) => (
                 <motion.button
                   key={link.href}
                   initial={{ x: -16, opacity: 0 }}

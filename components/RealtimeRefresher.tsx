@@ -16,6 +16,8 @@ export default function RealtimeRefresher() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'business_types' }, () => router.refresh())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'systems' }, () => router.refresh())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => router.refresh())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'books' }, () => router.refresh())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'payment_methods' }, () => router.refresh())
       .subscribe()
 
     return () => { supabase.removeChannel(channel) }
