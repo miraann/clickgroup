@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 import { getSiteSettings } from '@/lib/getSiteSettings'
+import { roundFaviconUrl } from '@/lib/favicon'
 import './globals.css'
 
 const inter = Inter({
@@ -34,7 +34,7 @@ const baseMetadata: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   const { logo_url } = await getSiteSettings()
   const logo = logo_url || '/icon.png'
-  const roundIcon = `/api/favicon?v=${createHash('sha1').update(logo).digest('hex').slice(0, 10)}`
+  const roundIcon = roundFaviconUrl(logo)
   return {
     ...baseMetadata,
     icons: {
